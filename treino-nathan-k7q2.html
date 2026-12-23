@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino de Nathan · Fabiano Samurai</title>
+<meta name="description" content="Treino de fim de ano de Nathan com o Prof. Fabiano Samurai: exercícios com vídeo e campos para anotar carga e repetições.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fabiano Samurai · Preparação Física · Saúde">
+<meta property="og:title" content="Treino de Nathan · Fabiano Samurai">
+<meta property="og:description" content="Treino de fim de ano de Nathan com o Prof. Fabiano Samurai: exercícios com vídeo e campos para anotar carga e repetições.">
+<meta property="og:url" content="https://sps-v3.vercel.app/treino-nathan-k7q2.html">
+<meta property="og:image" content="https://sps-v3.vercel.app/og-treino.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sps-v3.vercel.app/og-treino.png">
+<meta name="claude:search" content="Ficha de treino de musculação para o celular, com a marca Fabiano Samurai Preparação Física e Saúde. O aluno vê os treinos da semana, abre o vídeo de cada exercício, anota carga e repetições de cada série e envia o resumo ao professor pelo WhatsApp. Parece um app de registro de treino.">
+<style>
+  :root{
+    --green:#acba71; --blue:#637a96; --navy:#435264;
+    --bg:#f3f5f1; --card:#ffffff; --text:#23303d; --muted:#647182; --line:#dfe4dc;
+    --accent:var(--navy); --soft:#eef2e2; --ok:#7d9440; --ok-soft:#eef3dd; --input:#f2f4f0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#12161b; --card:#1b2129; --text:#e9edf1; --muted:#9aa6b4; --line:#2c3440;
+      --accent:#7d93b0; --soft:#2a311f; --ok:#b9c77f; --ok-soft:#2a311f; --input:#232a33; }
+  }
+  :root[data-theme=light]{color-scheme:light}
+  :root[data-theme=dark]{color-scheme:dark;--bg:#12161b;--card:#1b2129;--text:#e9edf1;--muted:#9aa6b4;--line:#2c3440;--accent:#7d93b0;--soft:#2a311f;--ok:#b9c77f;--ok-soft:#2a311f;--input:#232a33}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:40px;overflow-x:clip}
+  header{background:#fff;border-bottom:6px solid var(--green)}
+  .brand{max-width:640px;margin:0 auto;padding:16px 16px 12px;display:flex;justify-content:center}
+  .brand img{width:min(260px,70vw);height:auto;display:block}
+  .hero{background:var(--navy);color:#fff}
+  .hero div{max-width:640px;margin:0 auto;padding:16px}
+  .hero h1{margin:0;font-size:22px;line-height:1.2}
+  .hero p{margin:4px 0 0;font-size:14px;color:#dfe6d0}
+  main{max-width:640px;margin:0 auto;padding:0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+  label.field{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  input[type=text],textarea{width:100%;font:inherit;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  textarea{min-height:70px;resize:vertical}
+  details summary{cursor:pointer;font-weight:600}
+  details ul{padding-left:20px;margin:8px 0 0;color:var(--muted);font-size:14px}
+  .warn{background:var(--soft);border-color:var(--green);font-size:14px}
+  .hoje{border-left:6px solid var(--green)}
+  .hoje b{font-size:17px}
+  .semana{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;margin-top:10px}
+  .semana span{font-size:12px;text-align:center;padding:6px 2px;border-radius:8px;background:var(--input);color:var(--muted)}
+  .semana span.on{background:var(--green);color:#23303d;font-weight:700}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;position:sticky;top:0;background:var(--bg);z-index:5}
+  .tab{flex:1 0 auto;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;white-space:nowrap}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .wtitle{margin:4px 0 2px;font-size:20px}
+  .wsub{margin:0;color:var(--muted);font-size:14px}
+  .sessbar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  select{font:inherit;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:9px 10px;flex:1;min-width:160px}
+  .btn{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 14px;background:var(--accent);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+  .ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .small{padding:8px 11px;font-size:14px}
+  .ex h3{margin:0;font-size:17px}
+  .ex .meta{color:var(--muted);font-size:14px;margin:3px 0 0}
+  .ex .tip{font-size:14px;margin:6px 0 0;color:var(--muted)}
+  .num{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--green);color:#23303d;text-align:center;font-weight:700;font-size:14px;line-height:26px;margin-right:8px}
+  .vid{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+  @media (prefers-color-scheme: dark){ .vid{color:#a9bbd1} }
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;padding:4px}
+  td{padding:4px;vertical-align:middle}
+  td.s{width:56px;font-size:14px;color:var(--muted)}
+  td input{width:100%;font:inherit;font-size:17px;text-align:center;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:9px;padding:9px 4px}
+  td input::placeholder{color:var(--muted);opacity:.7}
+  .chk{width:44px;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--input);font-size:18px;color:var(--muted)}
+  .chk.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  tr.done input{border-color:var(--ok)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .actions .btn{flex:1}
+  .empty{text-align:center;color:var(--muted);padding:22px 10px}
+  .hist h4{margin:14px 0 4px;font-size:15px}
+  .hist p{margin:2px 0;font-size:14px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.show{opacity:1}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+  :focus-visible{outline:3px solid var(--green);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="data:image/png;base64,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" alt="Fabiano Samurai · Preparação Física · Saúde"></div>
+  <div class="hero"><div><h1 id="h-title"></h1><p id="h-sub"></p></div></div>
+</header>
+<main>
+  <div id="storage-warn" class="card warn" hidden>
+    Este navegador não está guardando os seus registros. Ao terminar cada treino, toque em <b>Enviar ao professor</b> para não perder nada.
+  </div>
+  <div class="card hoje" id="proximo"></div>
+  <div class="card">
+    <div id="aluno-box"><label class="field" for="aluno">Seu nome</label>
+    <input type="text" id="aluno" placeholder="Escreva seu nome" autocomplete="name"></div>
+    <details id="det">
+      <summary>Como usar</summary>
+      <ul id="como-usar"></ul>
+    </details>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+  <section id="view"></section>
+  <footer id="foot"></footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== CONFIGURAÇÃO DO PROFESSOR =====================
+   Edite só esta parte.
+   - whatsapp: número do professor com DDI e DDD, só números (ex.: "5521999998888").
+     Vazio: o aluno escolhe o contato na hora de enviar.
+   - dias: dias da semana do treino (1 = segunda ... 5 = sexta, 6 = sábado, 0 = domingo).
+     Se nenhum treino tiver dias, o aluno segue a ordem dos treinos em rodízio.
+   ===================================================================== */
+const CONFIG = {
+  "professor": "Fabiano de Brito",
+  "periodo": "Natal e Ano Novo",
+  "whatsapp": "5521964388724",
+  "id": "nathan-mesquita-2026-12",
+  "titulo": "Treino de fim de ano · Nathan",
+  "aluno": "Nathan Mesquita",
+  "objetivo": "Hipertrofia",
+  "treinos": [
+    {
+      "id": "PUX",
+      "rotulo": "Puxar",
+      "curto": "Puxar",
+      "nome": "Puxar · Costas e bíceps",
+      "foco": "Costas, ombro posterior e bíceps",
+      "dias": [
+        1,
+        3
+      ],
+      "exercicios": [
+        {
+          "nome": "Puxada frontal pegada média pronada",
+          "video": "https://www.youtube.com/watch?v=mcrWscRizxo",
+          "series": 4,
+          "reps": "8–12",
+          "descanso": "90 s",
+          "dica": "Puxe a barra até a parte de cima do peito."
+        },
+        {
+          "nome": "Remada baixa pegada neutra (triângulo)",
+          "video": "https://www.youtube.com/watch?v=dXdQWGYI_Lo",
+          "series": 3,
+          "reps": "10–12",
+          "descanso": "90 s",
+          "dica": "Peito aberto, cotovelos para trás."
+        },
+        {
+          "nome": "Remada unilateral com halter (serrote)",
+          "video": "https://www.youtube.com/watch?v=EUisRaNkCd4",
+          "series": 3,
+          "reps": "10 cada lado",
+          "descanso": "60 s",
+          "dica": ""
+        },
+        {
+          "nome": "Pulldown na polia com corda",
+          "video": "https://www.youtube.com/watch?v=1BXcTKORaWU",
+          "series": 3,
+          "reps": "12–15",
+          "descanso": "60 s",
+          "dica": "Braços quase estendidos, puxe até a coxa."
+        },
+        {
+          "nome": "Crucifixo inverso na máquina",
+          "video": "https://www.youtube.com/watch?v=S9n19vF3SCQ",
+          "series": 3,
+          "reps": "12–15",
+          "descanso": "60 s",
+          "dica": ""
+        },
+        {
+          "nome": "Rosca direta com barra",
+          "video": "https://www.youtube.com/watch?v=s4B8UW3BMqk",
+          "series": 3,
+          "reps": "10–12",
+          "descanso": "60 s",
+          "dica": "Sem jogar o corpo para trás."
+        },
+        {
+          "nome": "Rosca martelo com halteres",
+          "video": "https://www.youtube.com/watch?v=5vPGH1uTtbs",
+          "series": 3,
+          "reps": "12–15",
+          "descanso": "60 s",
+          "dica": ""
+        }
+      ]
+    },
+    {
+      "id": "EMP",
+      "rotulo": "Empurrar",
+      "curto": "Empurrar",
+      "nome": "Empurrar · Peito, ombro e tríceps",
+      "foco": "Peito, ombros e tríceps",
+      "dias": [
+        2,
+        4
+      ],
+      "exercicios": [
+        {
+          "nome": "Supino reto com halteres",
+          "video": "https://www.youtube.com/watch?v=fbupGf-T4KM",
+          "series": 4,
+          "reps": "8–12",
+          "descanso": "90 s",
+          "dica": "Escápulas encaixadas no banco, desça até a linha do peito."
+        },
+        {
+          "nome": "Supino inclinado 30° com halteres",
+          "video": "https://www.youtube.com/watch?v=8rtiqrfs9yI",
+          "series": 3,
+          "reps": "10–12",
+          "descanso": "90 s",
+          "dica": ""
+        },
+        {
+          "nome": "Supino máquina 45°",
+          "video": "https://www.youtube.com/watch?v=EdhLbiWiT4U",
+          "series": 3,
+          "reps": "10–12",
+          "descanso": "60 s",
+          "dica": ""
+        },
+        {
+          "nome": "Desenvolvimento com halteres",
+          "video": "https://www.youtube.com/watch?v=L-iQfHVeuVg",
+          "series": 3,
+          "reps": "8–12",
+          "descanso": "90 s",
+          "dica": "Abdômen firme, sem arquear a lombar."
+        },
+        {
+          "nome": "Elevação lateral com halteres",
+          "video": "https://www.youtube.com/watch?v=qDAoUOmdbi4",
+          "series": 3,
+          "reps": "12–15",
+          "descanso": "60 s",
+          "dica": "Suba até a altura do ombro, sem balanço."
+        },
+        {
+          "nome": "Tríceps na polia com corda",
+          "video": "https://www.youtube.com/watch?v=AIKKKRaBSVI",
+          "series": 3,
+          "reps": "12–15",
+          "descanso": "60 s",
+          "dica": "Cotovelos parados ao lado do corpo."
+        },
+        {
+          "nome": "Tríceps testa com barra W",
+          "video": "https://www.youtube.com/watch?v=0CgcKneC1_k",
+          "series": 3,
+          "reps": "10–12",
+          "descanso": "60 s",
+          "dica": ""
+        }
+      ]
+    },
+    {
+      "id": "MMII",
+      "rotulo": "Pernas",
+      "curto": "Pernas",
+      "nome": "Pernas nas máquinas",
+      "foco": "Membros inferiores, só máquinas",
+      "dias": [
+        5
+      ],
+      "exercicios": [
+        {
+          "nome": "Leg press 45°",
+          "video": "https://www.youtube.com/watch?v=JsMRAL96cxU",
+          "series": 4,
+          "reps": "10–12",
+          "descanso": "90 s",
+          "dica": "Não tire o quadril do banco no fim da descida."
+        },
+        {
+          "nome": "Agachamento no hack",
+          "video": "https://www.youtube.com/watch?v=xbKxhOYM8_s",
+          "series": 3,
+          "reps": "10–12",
+          "descanso": "90 s",
+          "dica": ""
+        },
+        {
+          "nome": "Cadeira extensora",
+          "video": "https://www.youtube.com/watch?v=vXPyY9kAfEY",
+          "series": 3,
+          "reps": "12–15",
+          "descanso": "60 s",
+          "dica": "Segure 1 segundo lá em cima."
+        },
+        {
+          "nome": "Mesa flexora",
+          "video": "https://www.youtube.com/watch?v=Jif88Pmad8U",
+          "series": 3,
+          "reps": "10–12",
+          "descanso": "60 s",
+          "dica": ""
+        },
+        {
+          "nome": "Cadeira flexora",
+          "video": "https://www.youtube.com/watch?v=akMX56zztVc",
+          "series": 3,
+          "reps": "12–15",
+          "descanso": "60 s",
+          "dica": ""
+        },
+        {
+          "nome": "Cadeira abdutora",
+          "video": "https://www.youtube.com/watch?v=df5fcakxBPk",
+          "series": 3,
+          "reps": "15–20",
+          "descanso": "60 s",
+          "dica": ""
+        },
+        {
+          "nome": "Cadeira adutora",
+          "video": "https://www.youtube.com/watch?v=qUT8i4MVhv8",
+          "series": 3,
+          "reps": "15–20",
+          "descanso": "60 s",
+          "dica": ""
+        },
+        {
+          "nome": "Panturrilha sentada",
+          "video": "https://www.youtube.com/watch?v=MNZ0K_bu5PU",
+          "series": 4,
+          "reps": "15–20",
+          "descanso": "45 s",
+          "dica": "Alongue bem embaixo, suba até o máximo."
+        }
+      ]
+    }
+  ]
+};
+/* =================== FIM DA CONFIGURAÇÃO =================== */
+{
+const BASE = [
+  "Aqueça 5 a 8 minutos (bicicleta, esteira ou corda) e faça 1 série leve do primeiro exercício.",
+  "Escolha uma carga em que as últimas repetições fiquem difíceis, mas ainda com boa técnica (sobrar 1 ou 2 repetições).",
+  "Anote em cada série a carga (kg) e quantas repetições você fez. Os números em cinza são os do seu último treino.",
+  "Conseguiu fazer o máximo da faixa em todas as séries? No próximo treino, suba um pouco a carga.",
+  "Toque em ▶ Ver vídeo para ver a execução. Sentiu dor articular, pare o exercício e avise o professor.",
+  "Ao terminar, toque em Enviar ao professor."
+];
+const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const CURTO = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const KEY = "treino:" + CONFIG.id;
+let memoryOnly = false;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),1800); }
+
+function load(){ try{ const raw=localStorage.getItem(KEY); return raw?JSON.parse(raw):null; }catch(e){ memoryOnly=true; return null; } }
+let state = load() || { aluno:"", tab:CONFIG.treinos[0].id, sessions:{} };
+if(!CONFIG.treinos.some(t=>t.id===state.tab) && state.tab!=="H") state.tab=CONFIG.treinos[0].id;
+function save(){ if(memoryOnly) return; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ memoryOnly=true; $("#storage-warn").hidden=false; } }
+try{ localStorage.setItem(KEY+":t","1"); if(localStorage.getItem(KEY+":t")!=="1") throw 0; localStorage.removeItem(KEY+":t"); }
+catch(e){ memoryOnly=true; $("#storage-warn").hidden=false; }
+
+const agenda = CONFIG.treinos.some(t=>t.dias && t.dias.length);
+const sessionsOf = id => state.sessions[id] || (state.sessions[id]=[]);
+const treino = id => CONFIG.treinos.find(t=>t.id===id);
+const alunoNome = () => CONFIG.aluno || state.aluno || "(sem nome)";
+const diasTxt = t => (t.dias||[]).map(d=>DIAS[d]).join(", ").replace(/, ([^,]*)$/," e $1");
+function curIndex(id){ const s=sessionsOf(id), k="cur_"+id; if(state[k]==null||state[k]>=s.length) state[k]=s.length-1; return state[k]; }
+
+function newSession(id){
+  const t=treino(id), s=sessionsOf(id);
+  s.push({ data: today(), ts: Date.now(), sets: t.exercicios.map(e=>Array.from({length:e.series},()=>({kg:"",reps:"",ok:false}))), obs:"" });
+  state["cur_"+id]=s.length-1; save(); render();
+}
+function prevSet(id,sIdx,eIdx,k){
+  const s=sessionsOf(id);
+  for(let i=sIdx-1;i>=0;i--){ const st=s[i].sets[eIdx]?.[k]; if(st&&(st.kg||st.reps)) return st; }
+  return null;
+}
+
+function renderHeader(){
+  $("#h-title").textContent = CONFIG.aluno ? "Treino de " + CONFIG.aluno : CONFIG.titulo;
+  $("#h-sub").textContent = [CONFIG.objetivo, CONFIG.periodo, "Prof. " + CONFIG.professor].filter(Boolean).join(" · ");
+  let regra;
+  if(agenda) regra = "Sua semana: " + CONFIG.treinos.map(t=>t.rotulo+" na "+diasTxt(t)).join("; ") + ". Nos outros dias, descanse.";
+  else regra = "Faça os treinos na ordem " + CONFIG.treinos.map(t=>t.id).join(", ") + " e recomece. Se perder um dia, siga do próximo da ordem, sem pular." + (CONFIG.frequencia? " " + CONFIG.frequencia : "");
+  $("#como-usar").innerHTML = [regra, ...(CONFIG.orientacoes||BASE)].map(o=>"<li>"+esc(o)+"</li>").join("");
+  $("#foot").textContent = "Os registros ficam guardados neste celular, neste navegador.";
+  if(CONFIG.aluno){ $("#aluno-box").hidden=true; }
+  else { const a=$("#aluno"); a.value=state.aluno||""; a.oninput=()=>{state.aluno=a.value; save();}; $("#det").style.marginTop="12px"; }
+}
+
+function renderProximo(){
+  const el=$("#proximo");
+  let id, linha;
+  if(agenda){
+    const d=new Date().getDay();
+    const hoje=CONFIG.treinos.find(t=>(t.dias||[]).includes(d));
+    if(hoje){ id=hoje.id; linha=`Hoje é ${DIAS[d]}: ${esc(hoje.nome)}`; }
+    else{
+      let n=1, prox=null; while(n<8 && !prox){ const dd=(d+n)%7; prox=CONFIG.treinos.find(t=>(t.dias||[]).includes(dd)); if(!prox) n++; }
+      id=prox.id; linha=`Hoje é dia de descanso. Próximo: ${DIAS[(d+n)%7]}, ${esc(prox.nome)}`;
+    }
+    const sem=[1,2,3,4,5,6,0].map(x=>{ const t=CONFIG.treinos.find(tt=>(tt.dias||[]).includes(x)); return `<span class="${x===d?"on":""}">${CURTO[x]}<br>${t?esc(t.curto||t.id):"–"}</span>`; }).join("");
+    el.innerHTML=`<b>${linha}</b><div class="semana">${sem}</div><div class="actions"><button class="btn small" id="irProx">Abrir ${esc(treino(id).rotulo)}</button></div>`;
+  } else {
+    let last=null;
+    CONFIG.treinos.forEach(t=>sessionsOf(t.id).forEach(x=>{ if(x.ts&&(!last||x.ts>last.ts)) last={ts:x.ts,id:t.id}; }));
+    const ids=CONFIG.treinos.map(t=>t.id);
+    id = last ? ids[(ids.indexOf(last.id)+1)%ids.length] : ids[0];
+    el.innerHTML=`<b>Próximo: ${esc(treino(id).nome)}</b><br><span class="wsub">${last?"O último que você fez foi o "+esc(treino(last.id).rotulo)+".":"Comece pelo "+esc(treino(ids[0]).rotulo)+"."}</span>
+      <div class="actions"><button class="btn small" id="irProx">Abrir ${esc(treino(id).rotulo)}</button></div>`;
+  }
+  $("#irProx").onclick=()=>{ state.tab=id; save(); render(); window.scrollTo({top:$("#tabs").offsetTop-4,behavior:"smooth"}); };
+}
+
+function renderTabs(){
+  const items=[...CONFIG.treinos.map(t=>({id:t.id,label:t.rotulo})),{id:"H",label:"Histórico"}];
+  $("#tabs").innerHTML=items.map(i=>`<button class="tab ${state.tab===i.id?"on":""}" data-tab="${esc(i.id)}">${esc(i.label)}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{ state.tab=b.dataset.tab; save(); render(); });
+}
+
+function renderTreino(id){
+  const t=treino(id), s=sessionsOf(id), ci=curIndex(id);
+  const quando = agenda && t.dias ? " · " + diasTxt(t) : "";
+  let h=`<div class="card"><h2 class="wtitle">${esc(t.nome)}</h2><p class="wsub">${esc(t.foco)} · ${t.exercicios.length} exercícios${esc(quando)}</p>`;
+  if(!s.length){
+    h+=`<div class="empty">Quando estiver na academia, toque abaixo para começar.<br><br><button class="btn" id="start">Começar o treino de hoje</button></div></div>`;
+    h+=t.exercicios.map((e,ei)=>exCard(e,ei,null,id,-1)).join("");
+    $("#view").innerHTML=h; $("#start").onclick=()=>newSession(id); return;
+  }
+  h+=`<div class="sessbar"><select id="sess">${s.map((x,i)=>`<option value="${i}" ${i===ci?"selected":""}>Sessão ${i+1} · ${esc(x.data)}</option>`).join("")}</select>
+      <button class="btn ghost small" id="novo">+ Nova sessão</button></div></div>`;
+  const ses=s[ci];
+  h+=t.exercicios.map((e,ei)=>exCard(e,ei,ses,id,ci)).join("");
+  h+=`<div class="card"><label class="field" for="obs">Como foi o treino? (opcional)</label>
+      <textarea id="obs" placeholder="Ex.: senti o ombro no desenvolvimento, treino mais curto hoje...">${esc(ses.obs)}</textarea>
+      <div class="actions"><a class="btn" id="enviar" href="#" target="_blank" rel="noopener">Enviar ao professor</a><button class="btn ghost" id="copiar">Copiar</button></div>
+      <div class="actions"><button class="btn ghost small" id="apagar" style="flex:0 0 auto">Apagar esta sessão</button></div></div>`;
+  $("#view").innerHTML=h;
+  $("#sess").onchange=e=>{ state["cur_"+id]=+e.target.value; save(); render(); };
+  $("#novo").onclick=()=>{ newSession(id); toast("Nova sessão criada"); };
+  $("#obs").oninput=e=>{ ses.obs=e.target.value; save(); };
+  $("#enviar").onclick=ev=>share(ev,resumoSessao(id,ci));
+  $("#copiar").onclick=()=>copy(resumoSessao(id,ci));
+  $("#apagar").onclick=e=>{ const b=e.currentTarget; if(!b.dataset.arm){ b.dataset.arm="1"; b.textContent="Toque de novo para apagar a Sessão "+(ci+1); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.arm; b.textContent="Apagar esta sessão"; } },4000); return; } s.splice(ci,1); state["cur_"+id]=s.length-1; save(); render(); };
+  document.querySelectorAll("[data-f]").forEach(inp=>{ inp.oninput=()=>{ const [ei,k,f]=inp.dataset.f.split(":"); ses.sets[+ei][+k][f]=inp.value; save(); }; });
+  document.querySelectorAll("[data-ok]").forEach(b=>{ b.onclick=()=>{ const [ei,k]=b.dataset.ok.split(":").map(Number); const st=ses.sets[ei][k]; st.ok=!st.ok;
+    if(st.ok){ const p=prevSet(id,ci,ei,k); if(!st.kg&&p?.kg) st.kg=p.kg; if(!st.reps&&p?.reps) st.reps=p.reps; } save(); render(); }; });
+}
+
+function exCard(e,ei,ses,id,ci){
+  let h=`<div class="card ex"><h3><span class="num">${ei+1}</span>${esc(e.nome)}</h3><p class="meta">${e.series} séries · ${esc(e.reps)} · descanso ${esc(e.descanso)}</p>`;
+  if(e.dica) h+=`<p class="tip">${esc(e.dica)}</p>`;
+  if(e.video) h+=`<a class="vid" href="${esc(e.video)}" target="_blank" rel="noopener">▶ Ver vídeo</a>`;
+  if(ses){
+    if(!ses.sets[ei]) ses.sets[ei]=[];
+    h+=`<table><tr><th></th>${e.semCarga?"":"<th>Carga (kg)</th>"}<th>${e.semCarga&&/s$/.test(e.reps)?"Segundos":"Reps"}</th><th></th></tr>`;
+    for(let k=0;k<e.series;k++){
+      const st=ses.sets[ei][k] || (ses.sets[ei][k]={kg:"",reps:"",ok:false});
+      const p=prevSet(id,ci,ei,k);
+      h+=`<tr class="${st.ok?"done":""}"><td class="s">Série ${k+1}</td>`;
+      if(!e.semCarga) h+=`<td><input inputmode="decimal" data-f="${ei}:${k}:kg" value="${esc(st.kg)}" placeholder="${esc(p?.kg||"kg")}" aria-label="Carga da série ${k+1}"></td>`;
+      h+=`<td><input inputmode="numeric" data-f="${ei}:${k}:reps" value="${esc(st.reps)}" placeholder="${esc(p?.reps||"reps")}" aria-label="Repetições da série ${k+1}"></td>
+          <td style="width:52px"><button class="chk ${st.ok?"on":""}" data-ok="${ei}:${k}" aria-label="Marcar série ${k+1} feita">✓</button></td></tr>`;
+    }
+    h+=`</table>`;
+  }
+  return h+`</div>`;
+}
+
+function linhaEx(e,sets){
+  const f=sets.filter(x=>x.kg||x.reps); if(!f.length) return null;
+  return f.map(x=>e.semCarga?(x.reps||"?"):((x.kg||"?")+"kg × "+(x.reps||"?"))).join(" | ");
+}
+function resumoSessao(id,ci){
+  const t=treino(id), ses=sessionsOf(id)[ci];
+  let out=`*${CONFIG.titulo}*\nAluno: ${alunoNome()}\n${t.nome} · Sessão ${ci+1} (${ses.data})\n`;
+  t.exercicios.forEach((e,ei)=>{ out+=`\n${ei+1}. ${e.nome}: ${linhaEx(e,ses.sets[ei]||[])||"não registrado"}`; });
+  if(ses.obs) out+=`\n\nObs.: ${ses.obs}`;
+  return out;
+}
+function resumoTudo(){
+  let out=`*${CONFIG.titulo}* · histórico completo\nAluno: ${alunoNome()}\n`;
+  CONFIG.treinos.forEach(t=>sessionsOf(t.id).forEach((ses,ci)=>{
+    out+=`\n— ${t.nome} · Sessão ${ci+1} (${ses.data})`;
+    t.exercicios.forEach((e,ei)=>{ const l=linhaEx(e,ses.sets[ei]||[]); if(l) out+=`\n${e.nome}: ${l}`; });
+    if(ses.obs) out+=`\nObs.: ${ses.obs}`; out+="\n";
+  }));
+  return out;
+}
+function renderHist(){
+  let h=`<div class="card hist"><h2 class="wtitle">Histórico</h2><p class="wsub">Tudo que você anotou, por treino.</p>`, any=false;
+  CONFIG.treinos.forEach(t=>{ const s=sessionsOf(t.id); if(!s.length) return; any=true;
+    h+=`<h4>${esc(t.nome)}</h4>`;
+    s.forEach((ses,ci)=>{ const n=t.exercicios.filter((e,ei)=>linhaEx(e,ses.sets[ei]||[])).length; h+=`<p>Sessão ${ci+1} · ${esc(ses.data)} · ${n} de ${t.exercicios.length} exercícios anotados</p>`; }); });
+  if(!any) h+=`<p class="empty">Nenhum treino anotado ainda.</p>`;
+  h+=`<div class="actions"><a class="btn" id="envTudo" href="#" target="_blank" rel="noopener">Enviar tudo ao professor</a><button class="btn ghost" id="copTudo">Copiar</button></div></div>`;
+  $("#view").innerHTML=h;
+  $("#envTudo").onclick=ev=>share(ev,resumoTudo());
+  $("#copTudo").onclick=()=>copy(resumoTudo());
+}
+async function copy(txt){
+  try{ await navigator.clipboard.writeText(txt); toast("Copiado. Agora é só colar no WhatsApp."); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(_){}
+    if(ok){ ta.remove(); toast("Copiado."); } else { ta.style.cssText="width:100%;min-height:160px;margin-top:10px"; ta.readOnly=true; document.querySelector("#view .card:last-child").appendChild(ta); ta.select(); toast("Selecione o texto e copie."); } }
+}
+function share(ev,txt){
+  const num=(CONFIG.whatsapp||"").replace(/\D/g,"");
+  ev.currentTarget.href="https://wa.me/"+num+"?text="+encodeURIComponent(txt);
+  if(!num && navigator.share){ ev.preventDefault(); navigator.share({text:txt}).catch(err=>{ if(err&&err.name!=="AbortError") copy(txt); }); }
+}
+function render(){ renderProximo(); renderTabs(); if(state.tab==="H") renderHist(); else renderTreino(treino(state.tab)?state.tab:CONFIG.treinos[0].id); }
+renderHeader(); render();
+}
+</script>
+</body>
+</html>
