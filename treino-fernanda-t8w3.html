@@ -84,6 +84,24 @@
   .empty{text-align:center;color:var(--muted);padding:22px 10px}
   .hist h4{margin:14px 0 4px;font-size:15px}
   .hist p{margin:2px 0;font-size:14px;color:var(--muted)}
+  .scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;margin:4px 0 10px}
+  .sc{font:inherit;font-size:14px;padding:9px 0;border-radius:8px;border:1px solid var(--line);background:var(--input);color:var(--text)}
+  .sc.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .scl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-6px;margin-bottom:10px}
+  .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .row2 input,.inl{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+  .tmr{font-size:34px;font-weight:700;letter-spacing:1px;text-align:center;margin:6px 0;font-variant-numeric:tabular-nums}
+  .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .kpi{background:var(--input);border-radius:10px;padding:10px}
+  .kpi b{display:block;font-size:22px}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .ctab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  .ctab th,.ctab td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+  .ctab th:first-child,.ctab td:first-child,.ctab th:nth-child(2),.ctab td:nth-child(2){text-align:left}
+  h4.sec{margin:14px 0 4px;font-size:15px}
+  .scroll{overflow-x:auto}
+  .assin{text-align:center;margin:18px 0 6px;padding-top:14px;border-top:2px solid var(--green);font-size:14px;color:var(--text)}
+  .direitos{text-align:center;font-size:12px;color:var(--muted);margin:6px 0 0}
   .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
   .toast.show{opacity:1}
   footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
@@ -111,6 +129,8 @@
   <nav class="tabs" id="tabs"></nav>
   <section id="view"></section>
   <footer id="foot"></footer>
+  <div class="assin"><b>Fabiano de Brito</b><br>CREF1: 043866 G/RJ<br>Preparação Física · Saúde</div>
+  <p class="direitos">© 2026 Editora Samurai · CNPJ 51.041.045/0001-45<br>Todos os direitos reservados. Material de uso pessoal do aluno, proibida a reprodução ou distribuição sem autorização.</p>
 </main>
 <div class="toast" id="toast"></div>
 
@@ -509,7 +529,7 @@ function renderProximo(){
 }
 
 function renderTabs(){
-  const items=[...CONFIG.treinos.map(t=>({id:t.id,label:t.rotulo})),{id:"H",label:"Histórico"}];
+  const items=[...CONFIG.treinos.map(t=>({id:t.id,label:t.rotulo})),{id:"H",label:"Carga"}];
   $("#tabs").innerHTML=items.map(i=>`<button class="tab ${state.tab===i.id?"on":""}" data-tab="${esc(i.id)}">${esc(i.label)}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{ state.tab=b.dataset.tab; save(); render(); });
 }
@@ -526,7 +546,7 @@ function renderTreino(id){
   h+=`<div class="sessbar"><select id="sess">${s.map((x,i)=>`<option value="${i}" ${i===ci?"selected":""}>Sessão ${i+1} · ${esc(x.data)}</option>`).join("")}</select>
       <button class="btn ghost small" id="novo">+ Nova sessão</button></div></div>`;
   const ses=s[ci];
-  h+=t.exercicios.map((e,ei)=>exCard(e,ei,ses,id,ci)).join("");
+  h+=preCard(ses)+t.exercicios.map((e,ei)=>exCard(e,ei,ses,id,ci)).join("")+posCard(t,ses);
   h+=`<div class="card"><label class="field" for="obs">Observações do treino (troca de exercício, dor, cansaço...)</label>
       <textarea id="obs" placeholder="Ex.: academia cheia, troquei a ordem; senti o ombro no desenvolvimento">${esc(ses.obs)}</textarea>
       <div class="actions"><a class="btn" id="enviar" href="#" target="_blank" rel="noopener">Enviar ao professor</a><button class="btn ghost" id="copiar">Copiar</button></div>
@@ -539,6 +559,14 @@ function renderTreino(id){
   $("#copiar").onclick=()=>copy(resumoSessao(id,ci));
   $("#apagar").onclick=e=>{ const b=e.currentTarget; if(!b.dataset.arm){ b.dataset.arm="1"; b.textContent="Toque de novo para apagar a Sessão "+(ci+1); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.arm; b.textContent="Apagar esta sessão"; } },4000); return; } s.splice(ci,1); state["cur_"+id]=s.length-1; save(); render(); };
   document.querySelectorAll("[data-f]").forEach(inp=>{ inp.oninput=()=>{ const [ei,k,f]=inp.dataset.f.split(":"); ses.sets[+ei][+k][f]=inp.value; save(); }; });
+  document.querySelectorAll("[data-sc]").forEach(btn=>{ btn.onclick=()=>{ const [k,v]=btn.dataset.sc.split("="); const cur=getP(ses,k); setP(ses,k, String(cur)===v?null:+v); save(); render(); }; });
+  document.querySelectorAll("[data-p]").forEach(inp=>{ inp.oninput=()=>{ setP(ses,inp.dataset.p,inp.value); save(); if(inp.dataset.p==="dur") updLive(t,ses); }; });
+  document.querySelectorAll("[data-tm]").forEach(btn=>{ btn.onclick=()=>{ const tm=ses.timer||(ses.timer={acc:0,run:null}); const a=btn.dataset.tm;
+    if(a==="start"&&!tm.run){ tm.run=Date.now(); }
+    else if(a==="pause"&&tm.run){ tm.acc+=Date.now()-tm.run; tm.run=null; }
+    else if(a==="stop"){ if(tm.run){ tm.acc+=Date.now()-tm.run; tm.run=null; } ses.dur=String(Math.max(1,Math.round(tm.acc/60000))); toast("Tempo de treino: "+ses.dur+" min"); }
+    else if(a==="zero"){ tm.acc=0; tm.run=null; }
+    save(); render(); }; });
   document.querySelectorAll("[data-o]").forEach(inp=>{ inp.oninput=()=>{ ses.notas=ses.notas||{}; ses.notas[inp.dataset.o]=inp.value; save(); }; });
   document.querySelectorAll("[data-r]").forEach(inp=>{ inp.oninput=()=>{ ses.reg=ses.reg||{}; ses.reg[inp.dataset.r]=inp.value; save(); }; });
   document.querySelectorAll("[data-ok]").forEach(b=>{ b.onclick=()=>{ const [ei,k]=b.dataset.ok.split(":").map(Number); const st=ses.sets[ei][k]; st.ok=!st.ok;
@@ -574,6 +602,55 @@ function exCard(e,ei,ses,id,ci){
   return h+`</div>`;
 }
 
+function getP(o,k){ return k.split(".").reduce((x,p)=>x==null?x:x[p],o); }
+function setP(o,k,v){ const ps=k.split("."); let x=o; for(let i=0;i<ps.length-1;i++){ x=x[ps[i]]||(x[ps[i]]={}); } x[ps[ps.length-1]]=v; }
+const num = v => { const n=parseFloat(String(v??"").replace(",",".")); return isNaN(n)?0:n; };
+function elapsed(ses){ const tm=ses.timer||{acc:0,run:null}; return tm.acc+(tm.run?Date.now()-tm.run:0); }
+function fmtT(ms){ const sec=Math.floor(ms/1000), h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), x=sec%60; return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0"); }
+function durMin(ses){ if(ses.dur!=null&&String(ses.dur).trim()!=="") return num(ses.dur); return Math.round(elapsed(ses)/60000); }
+function vttOf(t,ses){ let v=0; t.exercicios.forEach((e,ei)=>{ if(e.semCarga) return; (ses.sets[ei]||[]).forEach(x=>{ v+=num(x.kg)*num(x.reps); }); }); return Math.round(v); }
+function uaOf(ses){ return ses.pse!=null ? Math.round(ses.pse*durMin(ses)) : 0; }
+function scale(k,cur,lo,hi){ let h='<div class="scale">'; for(let i=0;i<=10;i++) h+=`<button class="sc ${cur===i?"on":""}" data-sc="${k}=${i}" aria-label="${i}">${i}</button>`; return h+`</div><div class="scl"><span>${lo}</span><span>${hi}</span></div>`; }
+function preCard(ses){
+  const p=ses.pre||(ses.pre={});
+  const tm=ses.timer||{acc:0,run:null};
+  return `<div class="card"><h3 style="margin:0 0 8px">Antes do treino</h3>
+    <div class="row2"><div><label class="field" for="sonoH">Horas de sono</label><input id="sonoH" inputmode="decimal" data-p="pre.sonoH" value="${esc(p.sonoH||"")}" placeholder="Ex.: 7"></div>
+    <div><label class="field" for="dorL">Onde dói? (se doer)</label><input id="dorL" data-p="pre.dorLocal" value="${esc(p.dorLocal||"")}" placeholder="Ex.: joelho direito"></div></div>
+    <label class="field" style="margin-top:10px">Qualidade do sono</label>${scale("pre.sonoQ",p.sonoQ,"0 péssima","10 ótima")}
+    <label class="field">Dor agora</label>${scale("pre.dor",p.dor,"0 sem dor","10 dor máxima")}
+    <label class="field">Recuperação (PSR)</label>${scale("pre.psr",p.psr,"0 nada recuperado","10 totalmente recuperado")}
+    <label class="field">Cronômetro do treino</label>
+    <div class="tmr" id="tmr">${fmtT(elapsed(ses))}</div>
+    <div class="actions">${tm.run?`<button class="btn ghost small" data-tm="pause">Pausar</button>`:`<button class="btn small" data-tm="start">${tm.acc?"Continuar":"Iniciar treino"}</button>`}<button class="btn ghost small" data-tm="stop">Encerrar</button>${(tm.acc||tm.run)?`<button class="btn ghost small" data-tm="zero" style="flex:0 0 auto">Zerar</button>`:""}</div></div>`;
+}
+function posCard(t,ses){
+  return `<div class="card"><h3 style="margin:0 0 8px">Depois do treino</h3>
+    <label class="field">Esforço do treino (PSE)</label>${scale("pse",ses.pse,"0 repouso","10 esforço máximo")}
+    <label class="field" for="dur">Tempo de treino (minutos)</label><input class="inl" id="dur" inputmode="numeric" data-p="dur" value="${esc(ses.dur??"")}" placeholder="${durMin(ses)||"Preenchido pelo cronômetro"}">
+    <div class="kpis" id="live">${liveK(t,ses)}</div></div>`;
+}
+function liveK(t,ses){ return `<div class="kpi"><b>${vttOf(t,ses).toLocaleString("pt-BR")} kg</b><span>Volume total (carga × repetições)</span></div><div class="kpi"><b>${ses.pse!=null?uaOf(ses):"–"}</b><span>Carga interna (UA = PSE × minutos)</span></div>`; }
+function updLive(t,ses){ const el=document.getElementById("live"); if(el) el.innerHTML=liveK(t,ses); }
+setInterval(()=>{ const el=document.getElementById("tmr"); if(!el||state.tab==="H") return; const t=treino(state.tab); if(!t) return; const s=sessionsOf(t.id), ci=curIndex(t.id); if(ci<0) return; el.textContent=fmtT(elapsed(s[ci])); },1000);
+function allSessions(){ const out=[]; CONFIG.treinos.forEach(t=>sessionsOf(t.id).forEach((ses,ci)=>out.push({t,ses,ci}))); return out.sort((a,b)=>(a.ses.ts||0)-(b.ses.ts||0)); }
+function cargaStats(){
+  const now=Date.now(), D=86400000, all=allSessions();
+  const day=x=>Math.floor((now-(x.ses.ts||now))/D);
+  const in7=all.filter(x=>day(x)<7), in28=all.filter(x=>day(x)<28);
+  const ua7=in7.reduce((a,x)=>a+uaOf(x.ses),0), ua28=in28.reduce((a,x)=>a+uaOf(x.ses),0);
+  const cron=ua28/4;
+  const daily=Array.from({length:7},(_,i)=>in7.filter(x=>day(x)===i).reduce((a,x)=>a+uaOf(x.ses),0));
+  const mean=daily.reduce((a,b)=>a+b,0)/7, sd=Math.sqrt(daily.reduce((a,b)=>a+(b-mean)**2,0)/7);
+  const mono=sd>0?mean/sd:null;
+  const first=all.length?Math.max(...all.map(day)):0;
+  const avg=(arr,f)=>{ const v=arr.map(f).filter(x=>x!=null&&x!==""&&!isNaN(x)); return v.length?v.reduce((a,b)=>a+num(b),0)/v.length:null; };
+  return { n7:in7.length, ua7, cron, acwr:(cron>0&&first>=20)?ua7/cron:null, dias:first+1,
+    vtt7:in7.reduce((a,x)=>a+vttOf(x.t,x.ses),0), mono, strain:mono!=null?ua7*mono:null,
+    psr:avg(in7,x=>x.ses.pre&&x.ses.pre.psr), sono:avg(in7,x=>x.ses.pre&&x.ses.pre.sonoH), pse:avg(in7,x=>x.ses.pse) };
+}
+const f1=v=>v==null?"–":(Math.round(v*10)/10).toLocaleString("pt-BR");
+function acwrTxt(c){ if(c.acwr==null) return c.dias<21 ? `A relação aguda:crônica aparece depois de 3 semanas de registro. Você tem ${c.dias} dia(s).` : "A relação aguda:crônica aparece quando houver PSE e tempo registrados."; let z = c.acwr<0.8?"abaixo do habitual":c.acwr<=1.3?"dentro da faixa de 0,8 a 1,3":c.acwr<=1.5?"um pouco acima de 1,3":"acima de 1,5, um aumento brusco"; return `Relação ${f1(c.acwr)}, ${z}.`+(c.dias<28?` Com ${c.dias} dia(s) de registro, ela fica mais confiável a partir de 4 semanas.`:""); }
 function linhaEx(e,sets){
   const f=sets.filter(x=>x.kg||x.reps); if(!f.length) return null;
   return f.map(x=>e.semCarga?(x.reps||"?"):((x.kg||"?")+"kg × "+(x.reps||"?"))).join(" | ");
@@ -581,26 +658,48 @@ function linhaEx(e,sets){
 function resumoSessao(id,ci){
   const t=treino(id), ses=sessionsOf(id)[ci];
   let out=`*${CONFIG.titulo}*\nAluno: ${alunoNome()}\n${t.nome} · Sessão ${ci+1} (${ses.data})\n`;
+  const p=ses.pre||{};
+  out+=`\nAntes: sono ${p.sonoH?p.sonoH+" h":"–"}${p.sonoQ!=null?" (qualidade "+p.sonoQ+"/10)":""} · dor ${p.dor!=null?p.dor+"/10":"–"}${p.dorLocal?" ("+p.dorLocal+")":""} · recuperação (PSR) ${p.psr!=null?p.psr+"/10":"–"}\n`;
   t.exercicios.forEach((e,ei)=>{ const cod=e.aparelho?`[${e.aparelho.cod}] `:""; const rg=ses.reg&&ses.reg[ei]?` (regulagem: ${ses.reg[ei]})`:""; const nt=ses.notas&&ses.notas[ei]?`\n   Obs.: ${ses.notas[ei]}`:""; out+=`\n${ei+1}. ${cod}${e.nome}: ${linhaEx(e,ses.sets[ei]||[])||"não registrado"}${rg}${nt}`; });
+  out+=`\n\nDepois: esforço (PSE) ${ses.pse!=null?ses.pse+"/10":"–"} · tempo ${durMin(ses)?durMin(ses)+" min":"–"} · carga interna ${ses.pse!=null?uaOf(ses)+" UA":"–"} · volume total ${vttOf(t,ses).toLocaleString("pt-BR")} kg`;
   if(ses.obs) out+=`\n\nObservações do treino: ${ses.obs}`;
   return out;
 }
 function resumoTudo(){
-  let out=`*${CONFIG.titulo}* · histórico completo\nAluno: ${alunoNome()}\n`;
+  const c=cargaStats();
+  let out=`*${CONFIG.titulo}* · histórico completo\nAluno: ${alunoNome()}\n\nÚltimos 7 dias: ${c.n7} treino(s) · carga aguda ${c.ua7} UA · carga crônica ${Math.round(c.cron)} UA/semana · relação aguda:crônica ${f1(c.acwr)} · monotonia ${f1(c.mono)} · strain ${c.strain!=null?Math.round(c.strain):"–"} · volume total ${c.vtt7.toLocaleString("pt-BR")} kg · média PSR ${f1(c.psr)} · média de sono ${f1(c.sono)} h\n`;
   CONFIG.treinos.forEach(t=>sessionsOf(t.id).forEach((ses,ci)=>{
-    out+=`\n— ${t.nome} · Sessão ${ci+1} (${ses.data})`;
+    out+=`\n— ${t.nome} · Sessão ${ci+1} (${ses.data}) · PSE ${ses.pse??"–"} · ${durMin(ses)||"–"} min · ${ses.pse!=null?uaOf(ses):"–"} UA · PSR ${(ses.pre&&ses.pre.psr)??"–"}`;
     t.exercicios.forEach((e,ei)=>{ const l=linhaEx(e,ses.sets[ei]||[]); const cod=e.aparelho?`[${e.aparelho.cod}] `:""; const rg=ses.reg&&ses.reg[ei]?` (regulagem: ${ses.reg[ei]})`:""; const nt=ses.notas&&ses.notas[ei]?` · obs.: ${ses.notas[ei]}`:""; if(l||nt) out+=`\n${cod}${e.nome}: ${l||"não registrado"}${rg}${nt}`; });
     if(ses.obs) out+=`\nObs.: ${ses.obs}`; out+="\n";
   }));
   return out;
 }
 function renderHist(){
-  let h=`<div class="card hist"><h2 class="wtitle">Histórico</h2><p class="wsub">Tudo que você anotou, por treino.</p>`, any=false;
-  CONFIG.treinos.forEach(t=>{ const s=sessionsOf(t.id); if(!s.length) return; any=true;
-    h+=`<h4>${esc(t.nome)}</h4>`;
-    s.forEach((ses,ci)=>{ const n=t.exercicios.filter((e,ei)=>linhaEx(e,ses.sets[ei]||[])).length; h+=`<p>Sessão ${ci+1} · ${esc(ses.data)} · ${n} de ${t.exercicios.length} exercícios anotados</p>`; }); });
-  if(!any) h+=`<p class="empty">Nenhum treino anotado ainda.</p>`;
-  h+=`<div class="actions"><a class="btn" id="envTudo" href="#" target="_blank" rel="noopener">Enviar tudo ao professor</a><button class="btn ghost" id="copTudo">Copiar</button></div></div>`;
+  const c=cargaStats(), all=allSessions();
+  let h=`<div class="card hist"><h2 class="wtitle">Controle de carga</h2><p class="wsub">Calculado com o que você anota em cada treino.</p>
+   <h4 class="sec">Últimos 7 dias</h4>
+   <div class="kpis">
+     <div class="kpi"><b>${c.ua7}</b><span>Carga aguda (UA)</span></div>
+     <div class="kpi"><b>${Math.round(c.cron)}</b><span>Carga crônica (UA por semana, 28 dias)</span></div>
+     <div class="kpi"><b>${f1(c.acwr)}</b><span>Relação aguda:crônica</span></div>
+     <div class="kpi"><b>${c.vtt7.toLocaleString("pt-BR")} kg</b><span>Volume total de treino</span></div>
+     <div class="kpi"><b>${f1(c.mono)}</b><span>Monotonia</span></div>
+     <div class="kpi"><b>${c.strain!=null?Math.round(c.strain):"–"}</b><span>Strain (carga × monotonia)</span></div>
+     <div class="kpi"><b>${f1(c.psr)}</b><span>Média da recuperação (PSR)</span></div>
+     <div class="kpi"><b>${f1(c.sono)} h</b><span>Média de sono</span></div>
+   </div>
+   <p class="wsub" style="margin-top:10px">${esc(acwrTxt(c))}</p>
+   <h4 class="sec">Sessões</h4>`;
+  if(!all.length) h+=`<p class="empty">Nenhum treino anotado ainda.</p>`;
+  else h+=`<div class="scroll"><table class="ctab"><tr><th>Data</th><th>Treino</th><th>Volume</th><th>PSE</th><th>Min</th><th>UA</th><th>PSR</th></tr>${all.map(x=>`<tr><td>${esc(x.ses.data)}</td><td>${esc(x.t.rotulo)}</td><td>${vttOf(x.t,x.ses).toLocaleString("pt-BR")}</td><td>${x.ses.pse??"–"}</td><td>${durMin(x.ses)||"–"}</td><td>${x.ses.pse!=null?uaOf(x.ses):"–"}</td><td>${(x.ses.pre&&x.ses.pre.psr)??"–"}</td></tr>`).join("")}</table></div>`;
+  h+=`<details style="margin-top:12px"><summary>O que significa cada número</summary><ul>
+    <li>UA (unidades arbitrárias) é a carga interna: esforço do treino (PSE, 0 a 10) vezes os minutos.</li>
+    <li>Carga aguda é a soma da UA dos últimos 7 dias. Carga crônica é a média por semana dos últimos 28 dias.</li>
+    <li>A relação aguda:crônica compara as duas. Entre 0,8 e 1,3 costuma indicar uma progressão estável.</li>
+    <li>Volume total é a soma de carga × repetições das séries anotadas.</li>
+    <li>Monotonia é a média diária da carga dividida pela variação entre os dias. Strain é a carga da semana vezes a monotonia.</li></ul></details>
+   <div class="actions"><a class="btn" id="envTudo" href="#" target="_blank" rel="noopener">Enviar tudo ao professor</a><button class="btn ghost" id="copTudo">Copiar</button></div></div>`;
   $("#view").innerHTML=h;
   $("#envTudo").onclick=ev=>share(ev,resumoTudo());
   $("#copTudo").onclick=()=>copy(resumoTudo());
