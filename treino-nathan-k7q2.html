@@ -64,6 +64,10 @@
   .ex .meta{color:var(--muted);font-size:14px;margin:3px 0 0}
   .ex .tip{font-size:14px;margin:6px 0 0;color:var(--muted)}
   .num{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--green);color:#23303d;text-align:center;font-weight:700;font-size:14px;line-height:26px;margin-right:8px}
+  .apar{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--text)}
+  .cod{display:inline-block;min-width:34px;padding:1px 6px;margin-right:6px;border-radius:6px;background:var(--navy);color:#fff;font-size:13px;text-align:center}
+  .reg{margin-top:8px}
+  .reg input{width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
   .vid{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
   @media (prefers-color-scheme: dark){ .vid{color:#a9bbd1} }
   table{width:100%;border-collapse:collapse;margin-top:10px}
@@ -126,6 +130,7 @@ const CONFIG = {
   "titulo": "Treino de fim de ano · Nathan",
   "aluno": "Nathan Mesquita",
   "objetivo": "Hipertrofia",
+  "local": "Academia TAG · Tijuca Tênis Clube",
   "treinos": [
     {
       "id": "PUX",
@@ -139,60 +144,104 @@ const CONFIG = {
       ],
       "exercicios": [
         {
-          "nome": "Puxada frontal pegada média pronada",
+          "nome": "Puxada na polia alta, pegada média pronada",
           "video": "https://www.youtube.com/watch?v=mcrWscRizxo",
           "series": 4,
           "reps": "8–12",
           "descanso": "90 s",
-          "dica": "Puxe a barra até a parte de cima do peito."
+          "dica": "Puxe a barra até a parte de cima do peito.",
+          "aparelho": {
+            "cod": "14",
+            "nome": "Puxada sentada (polia alta)"
+          }
         },
         {
-          "nome": "Remada baixa pegada neutra (triângulo)",
-          "video": "https://www.youtube.com/watch?v=dXdQWGYI_Lo",
+          "nome": "Remada sentada, pegada neutra",
+          "video": "https://www.youtube.com/watch?v=y5M_wuxG43w",
           "series": 3,
           "reps": "10–12",
           "descanso": "90 s",
-          "dica": "Peito aberto, cotovelos para trás."
+          "dica": "Peito no apoio, cotovelos para trás.",
+          "aparelho": {
+            "cod": "02",
+            "nome": "Remada sentada StarTrac"
+          },
+          "regulagem": "encosto e banco"
         },
         {
           "nome": "Remada unilateral com halter (serrote)",
           "video": "https://www.youtube.com/watch?v=EUisRaNkCd4",
           "series": 3,
-          "reps": "10 cada lado",
+          "reps": "10–12 cada lado",
           "descanso": "60 s",
-          "dica": ""
+          "dica": "Apoie joelho e mão no banco, puxe o halter até o quadril.",
+          "aparelho": {
+            "cod": "HBC",
+            "nome": "Halteres"
+          }
         },
         {
-          "nome": "Pulldown na polia com corda",
+          "nome": "Remada na polia média com barra, pegada pronada",
+          "video": "https://www.youtube.com/watch?v=wGVqNCm4QO8",
+          "series": 3,
+          "reps": "10–12",
+          "descanso": "60 s",
+          "dica": "",
+          "aparelho": {
+            "cod": "21",
+            "nome": "Remada sentada (polia média)"
+          }
+        },
+        {
+          "nome": "Pulldown com corda",
           "video": "https://www.youtube.com/watch?v=1BXcTKORaWU",
           "series": 3,
           "reps": "12–15",
           "descanso": "60 s",
-          "dica": "Braços quase estendidos, puxe até a coxa."
+          "dica": "Braços quase estendidos, puxe até a coxa.",
+          "aparelho": {
+            "cod": "23",
+            "nome": "Cross Over"
+          },
+          "regulagem": "números das posições das polias"
         },
         {
-          "nome": "Crucifixo inverso na máquina",
-          "video": "https://www.youtube.com/watch?v=S9n19vF3SCQ",
+          "nome": "Crucifixo invertido nos cabos",
+          "video": "https://www.youtube.com/watch?v=732GM__Fr90",
           "series": 3,
           "reps": "12–15",
           "descanso": "60 s",
-          "dica": ""
+          "dica": "",
+          "aparelho": {
+            "cod": "08",
+            "nome": "Total Delts (cabos)"
+          }
         },
         {
-          "nome": "Rosca direta com barra",
-          "video": "https://www.youtube.com/watch?v=s4B8UW3BMqk",
+          "nome": "Rosca Scott com barra W",
+          "video": "https://www.youtube.com/watch?v=3C8DbtQE18U",
           "series": 3,
           "reps": "10–12",
           "descanso": "60 s",
-          "dica": "Sem jogar o corpo para trás."
+          "dica": "",
+          "aparelho": {
+            "cod": "40",
+            "nome": "Banco Scott"
+          },
+          "regulagem": "banco"
         },
         {
-          "nome": "Rosca martelo com halteres",
-          "video": "https://www.youtube.com/watch?v=5vPGH1uTtbs",
+          "nome": "Rosca direta no cabo com barra",
+          "video": "https://www.youtube.com/watch?v=2eeOSoAJdD4",
           "series": 3,
           "reps": "12–15",
           "descanso": "60 s",
-          "dica": ""
+          "dica": "",
+          "aparelho": {
+            "cod": "23",
+            "nome": "Cross Over"
+          },
+          "regulagem": "números das posições das polias"
         }
       ]
     },
@@ -208,60 +257,93 @@ const CONFIG = {
       ],
       "exercicios": [
         {
-          "nome": "Supino reto com halteres",
-          "video": "https://www.youtube.com/watch?v=fbupGf-T4KM",
+          "nome": "Supino reto com barra",
+          "video": "https://www.youtube.com/watch?v=Kr2erpSyu3M",
           "series": 4,
-          "reps": "8–12",
-          "descanso": "90 s",
-          "dica": "Escápulas encaixadas no banco, desça até a linha do peito."
+          "reps": "8–10",
+          "descanso": "2 min",
+          "dica": "Escápulas encaixadas no banco.",
+          "aparelho": {
+            "cod": "39",
+            "nome": "Supino reto HBL"
+          }
         },
         {
-          "nome": "Supino inclinado 30° com halteres",
-          "video": "https://www.youtube.com/watch?v=8rtiqrfs9yI",
+          "nome": "Supino inclinado sentado",
+          "video": "https://www.youtube.com/watch?v=AkDxs0IyAJs",
           "series": 3,
           "reps": "10–12",
           "descanso": "90 s",
-          "dica": ""
+          "dica": "",
+          "aparelho": {
+            "cod": "32",
+            "nome": "Supino inclinado sentado (anilhas)"
+          },
+          "regulagem": "banco"
         },
         {
-          "nome": "Supino máquina 45°",
-          "video": "https://www.youtube.com/watch?v=EdhLbiWiT4U",
-          "series": 3,
-          "reps": "10–12",
-          "descanso": "60 s",
-          "dica": ""
-        },
-        {
-          "nome": "Desenvolvimento com halteres",
-          "video": "https://www.youtube.com/watch?v=L-iQfHVeuVg",
-          "series": 3,
-          "reps": "8–12",
-          "descanso": "90 s",
-          "dica": "Abdômen firme, sem arquear a lombar."
-        },
-        {
-          "nome": "Elevação lateral com halteres",
-          "video": "https://www.youtube.com/watch?v=qDAoUOmdbi4",
+          "nome": "Voador peitoral",
+          "video": "https://www.youtube.com/watch?v=1D9x_U6PkY8",
           "series": 3,
           "reps": "12–15",
           "descanso": "60 s",
-          "dica": "Suba até a altura do ombro, sem balanço."
+          "dica": "",
+          "aparelho": {
+            "cod": "12",
+            "nome": "Voador peitoral"
+          },
+          "regulagem": "banco e apoio dos pés"
         },
         {
-          "nome": "Tríceps na polia com corda",
+          "nome": "Desenvolvimento sentado articulado",
+          "video": "https://www.youtube.com/watch?v=CzMTomOgIEo",
+          "series": 3,
+          "reps": "8–12",
+          "descanso": "90 s",
+          "dica": "",
+          "aparelho": {
+            "cod": "13",
+            "nome": "Desenvolvimento sentado articulado (placas)"
+          },
+          "regulagem": "banco e bases de apoio dos pés"
+        },
+        {
+          "nome": "Elevação lateral nos cabos",
+          "video": "https://www.youtube.com/watch?v=xNM9hqpQl34",
+          "series": 3,
+          "reps": "12–15",
+          "descanso": "60 s",
+          "dica": "Suba até a altura do ombro.",
+          "aparelho": {
+            "cod": "10",
+            "nome": "Crucifixo Nautilus (cabos)"
+          }
+        },
+        {
+          "nome": "Tríceps no cabo com corda",
           "video": "https://www.youtube.com/watch?v=AIKKKRaBSVI",
           "series": 3,
           "reps": "12–15",
           "descanso": "60 s",
-          "dica": "Cotovelos parados ao lado do corpo."
+          "dica": "Cotovelos parados ao lado do corpo.",
+          "aparelho": {
+            "cod": "23",
+            "nome": "Cross Over"
+          },
+          "regulagem": "números das posições das polias"
         },
         {
-          "nome": "Tríceps testa com barra W",
-          "video": "https://www.youtube.com/watch?v=0CgcKneC1_k",
+          "nome": "Tríceps francês no cabo com corda",
+          "video": "https://www.youtube.com/watch?v=QhJ67UyNdsc",
           "series": 3,
-          "reps": "10–12",
+          "reps": "12–15",
           "descanso": "60 s",
-          "dica": ""
+          "dica": "",
+          "aparelho": {
+            "cod": "23",
+            "nome": "Cross Over"
+          },
+          "regulagem": "números das posições das polias"
         }
       ]
     },
@@ -281,15 +363,24 @@ const CONFIG = {
           "series": 4,
           "reps": "10–12",
           "descanso": "90 s",
-          "dica": "Não tire o quadril do banco no fim da descida."
+          "dica": "Não tire o quadril do banco no fim da descida.",
+          "aparelho": {
+            "cod": "28",
+            "nome": "Leg 45° (anilhas)"
+          }
         },
         {
-          "nome": "Agachamento no hack",
+          "nome": "Hack em pé",
           "video": "https://www.youtube.com/watch?v=xbKxhOYM8_s",
           "series": 3,
           "reps": "10–12",
           "descanso": "90 s",
-          "dica": ""
+          "dica": "",
+          "aparelho": {
+            "cod": "29",
+            "nome": "Hack Machine em pé"
+          },
+          "regulagem": "trava alta/baixa"
         },
         {
           "nome": "Cadeira extensora",
@@ -297,7 +388,12 @@ const CONFIG = {
           "series": 3,
           "reps": "12–15",
           "descanso": "60 s",
-          "dica": "Segure 1 segundo lá em cima."
+          "dica": "Segure 1 segundo lá em cima.",
+          "aparelho": {
+            "cod": "16A",
+            "nome": "Cadeira extensora (mais inclinada)"
+          },
+          "regulagem": "encosto, amplitude e rolo"
         },
         {
           "nome": "Mesa flexora",
@@ -305,7 +401,12 @@ const CONFIG = {
           "series": 3,
           "reps": "10–12",
           "descanso": "60 s",
-          "dica": ""
+          "dica": "",
+          "aparelho": {
+            "cod": "18B",
+            "nome": "Mesa flexora StarTrac"
+          },
+          "regulagem": "amplitude e rolo"
         },
         {
           "nome": "Cadeira flexora",
@@ -313,7 +414,12 @@ const CONFIG = {
           "series": 3,
           "reps": "12–15",
           "descanso": "60 s",
-          "dica": ""
+          "dica": "",
+          "aparelho": {
+            "cod": "05",
+            "nome": "Cadeira flexora"
+          },
+          "regulagem": "banco, amplitude e rolo"
         },
         {
           "nome": "Cadeira abdutora",
@@ -321,7 +427,12 @@ const CONFIG = {
           "series": 3,
           "reps": "15–20",
           "descanso": "60 s",
-          "dica": ""
+          "dica": "",
+          "aparelho": {
+            "cod": "20",
+            "nome": "Cadeira abdutora"
+          },
+          "regulagem": "ajustar aparelho"
         },
         {
           "nome": "Cadeira adutora",
@@ -329,7 +440,12 @@ const CONFIG = {
           "series": 3,
           "reps": "15–20",
           "descanso": "60 s",
-          "dica": ""
+          "dica": "",
+          "aparelho": {
+            "cod": "19",
+            "nome": "Cadeira adutora"
+          },
+          "regulagem": "ajustar aparelho"
         },
         {
           "nome": "Panturrilha sentada",
@@ -337,7 +453,11 @@ const CONFIG = {
           "series": 4,
           "reps": "15–20",
           "descanso": "45 s",
-          "dica": "Alongue bem embaixo, suba até o máximo."
+          "dica": "Alongue bem embaixo, suba até o máximo.",
+          "aparelho": {
+            "cod": "27",
+            "nome": "Cadeira solear"
+          }
         }
       ]
     }
@@ -389,7 +509,7 @@ function prevSet(id,sIdx,eIdx,k){
 
 function renderHeader(){
   $("#h-title").textContent = CONFIG.aluno ? "Treino de " + CONFIG.aluno : CONFIG.titulo;
-  $("#h-sub").textContent = [CONFIG.objetivo, CONFIG.periodo, "Prof. " + CONFIG.professor].filter(Boolean).join(" · ");
+  $("#h-sub").textContent = [CONFIG.objetivo, CONFIG.local, CONFIG.periodo, "Prof. " + CONFIG.professor].filter(Boolean).join(" · ");
   let regra;
   if(agenda) regra = "Sua semana: " + CONFIG.treinos.map(t=>t.rotulo+" na "+diasTxt(t)).join("; ") + ". Nos outros dias, descanse.";
   else regra = "Faça os treinos na ordem " + CONFIG.treinos.map(t=>t.id).join(", ") + " e recomece. Se perder um dia, siga do próximo da ordem, sem pular." + (CONFIG.frequencia? " " + CONFIG.frequencia : "");
@@ -442,8 +562,8 @@ function renderTreino(id){
       <button class="btn ghost small" id="novo">+ Nova sessão</button></div></div>`;
   const ses=s[ci];
   h+=t.exercicios.map((e,ei)=>exCard(e,ei,ses,id,ci)).join("");
-  h+=`<div class="card"><label class="field" for="obs">Como foi o treino? (opcional)</label>
-      <textarea id="obs" placeholder="Ex.: senti o ombro no desenvolvimento, treino mais curto hoje...">${esc(ses.obs)}</textarea>
+  h+=`<div class="card"><label class="field" for="obs">Observações do treino (troca de exercício, dor, cansaço...)</label>
+      <textarea id="obs" placeholder="Ex.: academia cheia, troquei a ordem; senti o ombro no desenvolvimento">${esc(ses.obs)}</textarea>
       <div class="actions"><a class="btn" id="enviar" href="#" target="_blank" rel="noopener">Enviar ao professor</a><button class="btn ghost" id="copiar">Copiar</button></div>
       <div class="actions"><button class="btn ghost small" id="apagar" style="flex:0 0 auto">Apagar esta sessão</button></div></div>`;
   $("#view").innerHTML=h;
@@ -454,13 +574,18 @@ function renderTreino(id){
   $("#copiar").onclick=()=>copy(resumoSessao(id,ci));
   $("#apagar").onclick=e=>{ const b=e.currentTarget; if(!b.dataset.arm){ b.dataset.arm="1"; b.textContent="Toque de novo para apagar a Sessão "+(ci+1); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.arm; b.textContent="Apagar esta sessão"; } },4000); return; } s.splice(ci,1); state["cur_"+id]=s.length-1; save(); render(); };
   document.querySelectorAll("[data-f]").forEach(inp=>{ inp.oninput=()=>{ const [ei,k,f]=inp.dataset.f.split(":"); ses.sets[+ei][+k][f]=inp.value; save(); }; });
+  document.querySelectorAll("[data-o]").forEach(inp=>{ inp.oninput=()=>{ ses.notas=ses.notas||{}; ses.notas[inp.dataset.o]=inp.value; save(); }; });
+  document.querySelectorAll("[data-r]").forEach(inp=>{ inp.oninput=()=>{ ses.reg=ses.reg||{}; ses.reg[inp.dataset.r]=inp.value; save(); }; });
   document.querySelectorAll("[data-ok]").forEach(b=>{ b.onclick=()=>{ const [ei,k]=b.dataset.ok.split(":").map(Number); const st=ses.sets[ei][k]; st.ok=!st.ok;
     if(st.ok){ const p=prevSet(id,ci,ei,k); if(!st.kg&&p?.kg) st.kg=p.kg; if(!st.reps&&p?.reps) st.reps=p.reps; } save(); render(); }; });
 }
 
 function exCard(e,ei,ses,id,ci){
-  let h=`<div class="card ex"><h3><span class="num">${ei+1}</span>${esc(e.nome)}</h3><p class="meta">${e.series} séries · ${esc(e.reps)} · descanso ${esc(e.descanso)}</p>`;
+  let h=`<div class="card ex"><h3><span class="num">${ei+1}</span>${esc(e.nome)}</h3>`;
+  if(e.aparelho) h+=`<p class="apar"><span class="cod">${esc(e.aparelho.cod)}</span>${esc(e.aparelho.nome)}</p>`;
+  h+=`<p class="meta">${e.series} séries · ${esc(e.reps)} · descanso ${esc(e.descanso)}</p>`;
   if(e.dica) h+=`<p class="tip">${esc(e.dica)}</p>`;
+  if(e.regulagem) h+=`<p class="tip">Regulagem: ${esc(e.regulagem)}</p>`;
   if(e.video) h+=`<a class="vid" href="${esc(e.video)}" target="_blank" rel="noopener">▶ Ver vídeo</a>`;
   if(ses){
     if(!ses.sets[ei]) ses.sets[ei]=[];
@@ -474,6 +599,12 @@ function exCard(e,ei,ses,id,ci){
           <td style="width:52px"><button class="chk ${st.ok?"on":""}" data-ok="${ei}:${k}" aria-label="Marcar série ${k+1} feita">✓</button></td></tr>`;
     }
     h+=`</table>`;
+    if(e.regulagem){
+      ses.reg=ses.reg||{}; let pr=""; const all=sessionsOf(id); for(let i=ci-1;i>=0;i--){ if(all[i].reg&&all[i].reg[ei]){ pr=all[i].reg[ei]; break; } }
+      h+=`<div class="reg"><label class="field" for="reg-${ei}">Regulagem que você usou</label><input type="text" id="reg-${ei}" data-r="${ei}" value="${esc(ses.reg[ei]||"")}" placeholder="${esc(pr||"Ex.: banco 4, encosto 2")}"></div>`;
+    }
+    ses.notas=ses.notas||{};
+    h+=`<div class="reg"><label class="field" for="nota-${ei}">Observação neste exercício</label><input type="text" id="nota-${ei}" data-o="${ei}" value="${esc(ses.notas[ei]||"")}" placeholder="Ex.: troquei pelo leg 45°, senti dor no joelho"></div>`;
   }
   return h+`</div>`;
 }
@@ -485,15 +616,15 @@ function linhaEx(e,sets){
 function resumoSessao(id,ci){
   const t=treino(id), ses=sessionsOf(id)[ci];
   let out=`*${CONFIG.titulo}*\nAluno: ${alunoNome()}\n${t.nome} · Sessão ${ci+1} (${ses.data})\n`;
-  t.exercicios.forEach((e,ei)=>{ out+=`\n${ei+1}. ${e.nome}: ${linhaEx(e,ses.sets[ei]||[])||"não registrado"}`; });
-  if(ses.obs) out+=`\n\nObs.: ${ses.obs}`;
+  t.exercicios.forEach((e,ei)=>{ const cod=e.aparelho?`[${e.aparelho.cod}] `:""; const rg=ses.reg&&ses.reg[ei]?` (regulagem: ${ses.reg[ei]})`:""; const nt=ses.notas&&ses.notas[ei]?`\n   Obs.: ${ses.notas[ei]}`:""; out+=`\n${ei+1}. ${cod}${e.nome}: ${linhaEx(e,ses.sets[ei]||[])||"não registrado"}${rg}${nt}`; });
+  if(ses.obs) out+=`\n\nObservações do treino: ${ses.obs}`;
   return out;
 }
 function resumoTudo(){
   let out=`*${CONFIG.titulo}* · histórico completo\nAluno: ${alunoNome()}\n`;
   CONFIG.treinos.forEach(t=>sessionsOf(t.id).forEach((ses,ci)=>{
     out+=`\n— ${t.nome} · Sessão ${ci+1} (${ses.data})`;
-    t.exercicios.forEach((e,ei)=>{ const l=linhaEx(e,ses.sets[ei]||[]); if(l) out+=`\n${e.nome}: ${l}`; });
+    t.exercicios.forEach((e,ei)=>{ const l=linhaEx(e,ses.sets[ei]||[]); const cod=e.aparelho?`[${e.aparelho.cod}] `:""; const rg=ses.reg&&ses.reg[ei]?` (regulagem: ${ses.reg[ei]})`:""; const nt=ses.notas&&ses.notas[ei]?` · obs.: ${ses.notas[ei]}`:""; if(l||nt) out+=`\n${cod}${e.nome}: ${l||"não registrado"}${rg}${nt}`; });
     if(ses.obs) out+=`\nObs.: ${ses.obs}`; out+="\n";
   }));
   return out;
